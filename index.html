@@ -1,58 +1,2499 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L'Art de la Comptabilité</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f4e4bc;
-      background-image: url("https://www.transparenttextures.com/patterns/parchment.png");
-      font-family: 'Playfair Display', serif;
-    }
-    .renaissance-font {
-      font-family: 'Cinzel', serif;
-    }
-    .cursive-font {
-      font-family: 'Great+Vibes', cursive;
-    }
-    .italiana-font {
-      font-family: 'Italiana', serif;
-    }
-    /* Custom Scrollbar for parchment look */
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e4d4ac;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #8b5e3c;
-      border-radius: 5px;
-    }
-    .ink-text {
-      color: #1a2a3a;
-    }
-    .gold-border {
-      border: 4px double #b8860b;
-    }
-  </style>
-<script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
-  }
-}
-</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comptabilisation du Crédit - Les 3 Étapes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2d5a8a;
+            --secondary: #f59e0b;
+            --secondary-light: #fbbf24;
+            --success: #10b981;
+            --success-light: #34d399;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --year1: #3b82f6;
+            --year2: #10b981;
+            --year3: #f59e0b;
+            --year4: #ef4444;
+            --capital: #8b5cf6;
+            --interest: #ec4899;
+            --versement: #06b6d4;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-light: #334155;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        /* Navigation des étapes */
+        .steps-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .step-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .step-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .step-btn.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        .step-btn .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--bg-dark);
+            color: var(--secondary);
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-icon.blue { background: linear-gradient(135deg, var(--info), #60a5fa); }
+        .card-icon.green { background: linear-gradient(135deg, var(--success), var(--success-light)); }
+        .card-icon.orange { background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); }
+        .card-icon.purple { background: linear-gradient(135deg, var(--capital), #a78bfa); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Document de crédit */
+        .credit-doc {
+            background: #fff;
+            color: #1a1a1a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .credit-doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #1e3a5f;
+        }
+
+        .bank-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .bank-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2d5a8a, #1e3a5f);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .bank-name {
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+
+        .credit-title {
+            background: #1e3a5f;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .credit-section {
+            margin-bottom: 1rem;
+        }
+
+        .credit-section h4 {
+            color: #1e3a5f;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .credit-item {
+            background: #f1f5f9;
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .credit-item-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+
+        .credit-item-value {
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+
+        .credit-item-value.highlight {
+            color: #f59e0b;
+            font-size: 1.1rem;
+        }
+
+        /* Tableau d'amortissement */
+        .amort-table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .amort-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            color: #1a1a1a;
+        }
+
+        .amort-table th {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .amort-table td {
+            padding: 0.5rem;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .amort-table tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* Couleurs par année */
+        .amort-table tr.year-1 { background: rgba(59, 130, 246, 0.1); }
+        .amort-table tr.year-2 { background: rgba(16, 185, 129, 0.1); }
+        .amort-table tr.year-3 { background: rgba(245, 158, 11, 0.1); }
+        .amort-table tr.year-4 { background: rgba(239, 68, 68, 0.1); }
+
+        .amort-table tr.year-1:hover { background: rgba(59, 130, 246, 0.2); }
+        .amort-table tr.year-2:hover { background: rgba(16, 185, 129, 0.2); }
+        .amort-table tr.year-3:hover { background: rgba(245, 158, 11, 0.2); }
+        .amort-table tr.year-4:hover { background: rgba(239, 68, 68, 0.2); }
+
+        /* Mise en évidence des colonnes */
+        .col-capital { 
+            background: rgba(139, 92, 246, 0.15) !important;
+            font-weight: 600;
+            color: #7c3aed;
+        }
+
+        .col-interest { 
+            background: rgba(236, 72, 153, 0.15) !important;
+            font-weight: 600;
+            color: #db2777;
+        }
+
+        .col-versement { 
+            background: rgba(6, 182, 212, 0.15) !important;
+            font-weight: 600;
+            color: #0891b2;
+        }
+
+        .highlight-row {
+            animation: highlightPulse 2s ease infinite;
+            position: relative;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { box-shadow: inset 0 0 0 3px var(--secondary); }
+            50% { box-shadow: inset 0 0 0 3px var(--secondary-light); }
+        }
+
+        /* Légende */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Extrait bancaire */
+        .bank-extract {
+            background: #fff;
+            color: #1a1a1a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            max-width: 500px;
+        }
+
+        .bank-extract-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .account-number {
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .extract-date {
+            color: #64748b;
+        }
+
+        .extract-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .extract-amount {
+            font-weight: 600;
+        }
+
+        .extract-amount.positive { color: var(--success); }
+        .extract-amount.negative { color: var(--danger); }
+
+        .extract-detail {
+            font-size: 0.8rem;
+            color: #64748b;
+            padding-left: 1rem;
+        }
+
+        /* Écritures comptables */
+        .accounting-entry {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .entry-journal {
+            background: var(--secondary);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .entry-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .entry-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .entry-table th {
+            text-align: left;
+            padding: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .entry-table td {
+            padding: 0.75rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .entry-table .account-code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-card);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .entry-table .debit {
+            color: var(--success);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .entry-table .credit {
+            color: var(--info);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .entry-table .label {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Zone d'exercice */
+        .exercise-zone {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-light));
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px dashed var(--border);
+        }
+
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+
+        .input-group input, .input-group select {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .input-group input.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .input-group input.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        /* Feedback */
+        .feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .feedback.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success-light);
+        }
+
+        .feedback.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+        }
+
+        /* Info box */
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--info);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .info-box-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--info);
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Calcul animé */
+        .calculation {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 1rem 0;
+        }
+
+        .calc-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .calc-line:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .calc-value {
+            color: var(--success-light);
+        }
+
+        /* Flèches et connexions */
+        .arrow-connection {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        /* Mini tableau d'amortissement */
+        .mini-amort {
+            overflow-x: auto;
+        }
+
+        .mini-amort table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: #fff;
+            color: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .mini-amort th {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem;
+            font-weight: 600;
+        }
+
+        .mini-amort td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .mini-amort .highlight-cell {
+            background: var(--secondary);
+            color: var(--bg-dark);
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .mini-amort .sum-row {
+            background: #1e3a5f;
+            color: white;
+            font-weight: 700;
+        }
+
+        .mini-amort .sum-row td {
+            border-bottom: none;
+        }
+
+        /* Progression */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-light);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--success-light));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.75rem; }
+            .steps-nav { gap: 0.5rem; }
+            .step-btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .step-btn span:not(.step-num) { display: none; }
+            .main-container { padding: 1rem; }
+            .input-group { grid-template-columns: 1fr 1fr; }
+            .credit-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animations spéciales */
+        .bounce-in {
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Tabs dans les sections */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-light);
+            background: var(--bg-light);
+        }
+
+        .tab-btn.active {
+            color: var(--secondary);
+            background: var(--bg-light);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Synthèse du prêt */
+        .loan-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .loan-item {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .loan-item-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .loan-item-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Documents toggle */
+        .docs-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .docs-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: none;
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .docs-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal documents */
+        .docs-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1001;
+            display: none;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .docs-modal.active {
+            display: block;
+        }
+
+        .docs-modal-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .docs-modal-close {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--danger);
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
 </head>
 <body>
-  <div id="root"></div>
+    <!-- Header -->
+    <header class="header">
+        <h1>📚 Comptabilisation du Crédit Financier</h1>
+        <p>Comprendre les 3 étapes essentielles de la comptabilisation d'un emprunt bancaire</p>
+        <span class="badge">6ème Technicien en Comptabilité</span>
+    </header>
+
+    <!-- Navigation des étapes -->
+    <nav class="steps-nav">
+        <button class="step-btn active" onclick="showSection('intro')">
+            <span class="step-num">📋</span>
+            <span>Situation & Documents</span>
+        </button>
+        <button class="step-btn" onclick="showSection('step1')">
+            <span class="step-num">1</span>
+            <span>Réception du crédit</span>
+        </button>
+        <button class="step-btn" onclick="showSection('step2')">
+            <span class="step-num">2</span>
+            <span>Remboursement mensualité</span>
+        </button>
+        <button class="step-btn" onclick="showSection('step3')">
+            <span class="step-num">3</span>
+            <span>Reclassement 31/12</span>
+        </button>
+    </nav>
+
+    <main class="main-container">
+        <!-- Section Introduction -->
+        <section id="intro" class="section active">
+            <!-- Énoncé -->
+            <div class="card slide-up">
+                <div class="card-header">
+                    <div class="card-icon blue">📖</div>
+                    <div>
+                        <h3 class="card-title">Mise en situation</h3>
+                        <p class="card-subtitle">Entreprise "Au Plaisir d'Offrir"</p>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-box-title">📌 Contexte</div>
+                    <p>Tu es stagiaire dans l'entreprise <strong>"Au Plaisir d'Offrir" SPRL</strong>, située rue Cas d'Eau 15 à 7000 MONS. L'entreprise a besoin d'acheter un véhicule professionnel (VW Polo) pour ses activités commerciales.</p>
+                    <p style="margin-top: 0.75rem;">Pour financer cet achat, ton employeur <strong>Monsieur Valentin Aimé</strong> a contracté un crédit auprès de la <strong>Bank van Brabant - Banque du Brabant</strong>.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🎯 Objectifs d'apprentissage</h4>
+                    <p>Dans cet exercice, tu vas apprendre à comptabiliser les <strong>3 étapes clés</strong> du crédit financier :</p>
+                    <ol style="margin-top: 0.75rem; margin-left: 1.5rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Étape 1</strong> : La réception des fonds et le reclassement initial de la dette</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Étape 2</strong> : Le remboursement d'une mensualité (capital + intérêts)</li>
+                        <li><strong>Étape 3</strong> : Le reclassement de la dette au 31/12 (fin d'exercice)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Document de crédit -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">🏦</div>
+                    <div>
+                        <h3 class="card-title">Contrat de crédit</h3>
+                        <p class="card-subtitle">CREDIT BUSINESS 1</p>
+                    </div>
+                </div>
+
+                <div class="credit-doc">
+                    <div class="credit-doc-header">
+                        <div class="bank-logo">
+                            <div class="bank-logo-icon">BvB</div>
+                            <div>
+                                <div class="bank-name">Bank van Brabant</div>
+                                <div style="font-size: 0.85rem; color: #64748b;">Banque du Brabant</div>
+                            </div>
+                        </div>
+                        <div class="credit-title">CREDIT BUSINESS 1</div>
+                    </div>
+
+                    <div class="credit-section">
+                        <h4>Crédité</h4>
+                        <p><strong>"AU PLAISIR D'OFFRIR" SPRL</strong> – rue Cas d'Eau 15 - 7000 MONS<br>
+                        représenté par Monsieur Valentin Aimé</p>
+                    </div>
+
+                    <div class="credit-section">
+                        <h4>But du crédit</h4>
+                        <p>Achat voiture neuve - <strong style="color: #1e3a5f;">VW POLO</strong> (fins professionnelles)</p>
+                    </div>
+
+                    <div class="credit-section">
+                        <h4>Modalités de réalisation du crédit</h4>
+                        <div class="credit-grid">
+                            <div class="credit-item">
+                                <div class="credit-item-label">Prix au comptant</div>
+                                <div class="credit-item-value">11 073,24 €</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Acompte</div>
+                                <div class="credit-item-value">3 073,24 €</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Montant du crédit</div>
+                                <div class="credit-item-value highlight">8 000,00 €</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Taux d'intérêt mensuel</div>
+                                <div class="credit-item-value">0,24 % / mois</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Nombre de mensualités</div>
+                                <div class="credit-item-value highlight">48 × 176,65 €</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Montant total à rembourser</div>
+                                <div class="credit-item-value">8 479,23 €</div>
+                            </div>
+                            <div class="credit-item">
+                                <div class="credit-item-label">Échéances</div>
+                                <div class="credit-item-value">Le 5 de chaque mois à partir du 05/04/N</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="credit-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                        <h4>Garanties</h4>
+                        <p style="font-size: 0.9rem; color: #64748b;">
+                            • Subrogation dans le privilège du vendeur<br>
+                            • Nantissement du carnet de dépôt n° 134-1234567-89 pour 5 000,00 €
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding: 0.75rem; background: #f1f5f9; border-radius: 6px; font-size: 0.85rem;">
+                        <strong>Fait à Nivelles le 19/03/N</strong> – Lu et approuvé pour la somme de 8 000,00 €
+                    </div>
+                </div>
+            </div>
+
+            <!-- Synthèse du prêt -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">📊</div>
+                    <div>
+                        <h3 class="card-title">Synthèse des éléments clés</h3>
+                        <p class="card-subtitle">Les chiffres importants à retenir</p>
+                    </div>
+                </div>
+
+                <div class="loan-summary">
+                    <div class="loan-item">
+                        <div class="loan-item-value">8 000 €</div>
+                        <div class="loan-item-label">Montant emprunté</div>
+                    </div>
+                    <div class="loan-item">
+                        <div class="loan-item-value">2,88 %</div>
+                        <div class="loan-item-label">Taux annuel</div>
+                    </div>
+                    <div class="loan-item">
+                        <div class="loan-item-value">4 ans</div>
+                        <div class="loan-item-label">Durée du prêt</div>
+                    </div>
+                    <div class="loan-item">
+                        <div class="loan-item-value">176,65 €</div>
+                        <div class="loan-item-label">Mensualité constante</div>
+                    </div>
+                    <div class="loan-item">
+                        <div class="loan-item-value">48</div>
+                        <div class="loan-item-label">Nombre de mensualités</div>
+                    </div>
+                    <div class="loan-item">
+                        <div class="loan-item-value">479,23 €</div>
+                        <div class="loan-item-label">Total des intérêts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau d'amortissement complet -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">📈</div>
+                    <div>
+                        <h3 class="card-title">Tableau d'amortissement du crédit</h3>
+                        <p class="card-subtitle">Détail des 48 mensualités sur 4 ans</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-bottom: 1rem;">
+                    <div class="info-box-title">💡 Comment lire ce tableau ?</div>
+                    <p>Le tableau d'amortissement détaille <strong>chaque mensualité</strong> : la part de capital remboursé, les intérêts payés, et le reste à rembourser. Observe comment les <span style="color: var(--capital); font-weight: 600;">intérêts diminuent</span> tandis que le <span style="color: var(--interest); font-weight: 600;">capital remboursé augmente</span> au fil du temps !</p>
+                </div>
+
+                <div class="amort-table-container">
+                    <table class="amort-table" id="fullAmortTable">
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Date</th>
+                                <th>Solde initial</th>
+                                <th>Mensualité</th>
+                                <th style="background: var(--versement);">Versement total</th>
+                                <th style="background: var(--capital);">Capital remboursé</th>
+                                <th style="background: var(--interest);">Intérêts</th>
+                                <th>Reste à rembourser</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Généré par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--year1);"></div>
+                        <span>Année 1 (avril N - mars N+1)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--year2);"></div>
+                        <span>Année 2 (avril N+1 - mars N+2)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--year3);"></div>
+                        <span>Année 3 (avril N+2 - mars N+3)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--year4);"></div>
+                        <span>Année 4 (avril N+3 - mars N+4)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--capital);"></div>
+                        <span>Capital remboursé</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--interest);"></div>
+                        <span>Intérêts</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--versement);"></div>
+                        <span>Versement total (176,65 €)</span>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="showSection('step1')">
+                        Commencer l'exercice ➜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Étape 1 -->
+        <section id="step1" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">1️⃣</div>
+                    <div>
+                        <h3 class="card-title">Étape 1 : Réception du crédit</h3>
+                        <p class="card-subtitle">Comptabilisation de l'entrée des fonds et distinction dette CT/LT</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">📅 Contexte</div>
+                    <p>Le <strong>21/03/N</strong>, la banque verse le montant du crédit sur le compte bancaire de l'entreprise. Tu reçois l'extrait de compte suivant :</p>
+                </div>
+
+                <!-- Extrait bancaire -->
+                <div style="display: flex; justify-content: center; margin: 2rem 0;">
+                    <div class="bank-extract">
+                        <div class="bank-extract-header">
+                            <div>
+                                <div style="font-weight: 600; color: #1e3a5f;">Bank van Brabant</div>
+                                <div class="account-number">114-0246218-60</div>
+                            </div>
+                            <div class="extract-date">21/03/N</div>
+                        </div>
+                        <div class="extract-line">
+                            <span>Ancien solde</span>
+                            <span class="extract-amount positive">62 400,53 +</span>
+                        </div>
+                        <div class="extract-line">
+                            <span>Crédit Business 1</span>
+                            <span class="extract-amount positive">8 000,00 +</span>
+                        </div>
+                        <div class="extract-line" style="background: #f1f5f9; font-weight: 600;">
+                            <span>Nouveau solde</span>
+                            <span class="extract-amount positive">70 400,53 +</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🔑 Analyse comptable</h4>
+                    <p>Cet extrait nous apprend que :</p>
+                    <ul style="margin: 0.75rem 0 0 1.5rem;">
+                        <li>L'avoir en banque <strong>augmente de 8 000 €</strong> → On <strong>débite</strong> le compte 5500 Banque</li>
+                        <li>Une dette envers la banque est créée → On <strong>crédite</strong> un compte de dettes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Distinction CT/LT -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">⚠️</div>
+                    <div>
+                        <h3 class="card-title">Distinction dette à Court Terme / Long Terme</h3>
+                        <p class="card-subtitle">Une étape cruciale à ne pas oublier !</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">📚 Rappel théorique</div>
+                    <p><strong>Court terme (CT)</strong> = Dette qui sera remboursée d'ici la fin de l'exercice comptable (31/12/N)</p>
+                    <p style="margin-top: 0.5rem;"><strong>Long terme (LT)</strong> = Dette qui sera remboursée au-delà du 31/12/N</p>
+                    <p style="margin-top: 0.75rem; font-style: italic; color: var(--secondary);">Le crédit est reçu le 21/03/N, l'exercice comptable se termine le 31/12/N.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🎯 Où trouver les montants ?</h4>
+                    <p>Dans le <strong>tableau d'amortissement</strong>, on identifie quelles mensualités seront remboursées avant le 31/12/N :</p>
+                </div>
+
+                <!-- Mini tableau avec mise en évidence -->
+                <div class="mini-amort">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Date</th>
+                                <th>Capital remboursé</th>
+                                <th>Période</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>05-04-N</td>
+                                <td class="highlight-cell">157,45 €</td>
+                                <td rowspan="9" style="background: rgba(245, 158, 11, 0.2); font-weight: 600; color: #b45309;">
+                                    ⬅️ Avril à Décembre N<br>(9 mois)<br><br>= <strong>COURT TERME</strong><br>Compte 4230
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>05-05-N</td>
+                                <td class="highlight-cell">157,83 €</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>05-06-N</td>
+                                <td class="highlight-cell">158,21 €</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>05-07-N</td>
+                                <td class="highlight-cell">158,59 €</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>05-08-N</td>
+                                <td class="highlight-cell">158,97 €</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>05-09-N</td>
+                                <td class="highlight-cell">159,35 €</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>05-10-N</td>
+                                <td class="highlight-cell">159,73 €</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>05-11-N</td>
+                                <td class="highlight-cell">160,11 €</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>05-12-N</td>
+                                <td class="highlight-cell">160,50 €</td>
+                            </tr>
+                            <tr class="sum-row">
+                                <td colspan="2"><strong>TOTAL Capital CT</strong></td>
+                                <td><strong>1 430,74 €</strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="calculation" style="margin-top: 1.5rem;">
+                    <div style="color: var(--text-muted); margin-bottom: 0.5rem;">📊 Calcul du capital à long terme :</div>
+                    <div class="calc-line">
+                        <span>Montant total emprunté</span>
+                        <span class="calc-value">8 000,00 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>- Capital remboursé avant 31/12/N (9 mois)</span>
+                        <span class="calc-value">- 1 430,74 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>= Capital à long terme (compte 1730)</strong></span>
+                        <span class="calc-value"><strong>6 569,26 €</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Écritures comptables -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">✍️</div>
+                    <div>
+                        <h3 class="card-title">Écritures comptables à passer</h3>
+                        <p class="card-subtitle">2 écritures nécessaires</p>
+                    </div>
+                </div>
+
+                <!-- Écriture 1 -->
+                <div class="accounting-entry">
+                    <div class="entry-header">
+                        <span class="entry-journal">JOF - Journal des Opérations Financières</span>
+                        <span class="entry-date">21/03/N - Extrait n°...</span>
+                    </div>
+                    <table class="entry-table">
+                        <thead>
+                            <tr>
+                                <th>Compte</th>
+                                <th>Libellé</th>
+                                <th>Débit</th>
+                                <th>Crédit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="account-code">5500</span></td>
+                                <td>Banque</td>
+                                <td class="debit">8 000,00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">1730</span></td>
+                                <td>à Établissements de crédit</td>
+                                <td></td>
+                                <td class="credit">8 000,00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="label">Réception crédit Business 1 - Bank van Brabant</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="arrow-connection">⬇️</div>
+
+                <!-- Écriture 2 -->
+                <div class="accounting-entry">
+                    <div class="entry-header">
+                        <span class="entry-journal">JOD - Journal des Opérations Diverses</span>
+                        <span class="entry-date">21/03/N</span>
+                    </div>
+                    <table class="entry-table">
+                        <thead>
+                            <tr>
+                                <th>Compte</th>
+                                <th>Libellé</th>
+                                <th>Débit</th>
+                                <th>Crédit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="account-code">1730</span></td>
+                                <td>Établissements de crédit</td>
+                                <td class="debit">1 430,74</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">4230</span></td>
+                                <td>à Dettes à + 1 an échéant dans l'année</td>
+                                <td></td>
+                                <td class="credit">1 430,74</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="label">Reclassement de la dette - Capital CT (9 mois : avril à décembre N)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box" style="margin-top: 1.5rem;">
+                    <div class="info-box-title">💡 Pourquoi 2 écritures ?</div>
+                    <p>La première écriture enregistre l'entrée des fonds. La deuxième <strong>reclasse</strong> la partie de la dette qui sera remboursée avant le 31/12/N du compte de dette à long terme (1730) vers le compte de dette à court terme (4230).</p>
+                </div>
+            </div>
+
+            <!-- Écriture simplifiée -->
+            <div class="card" style="border: 2px solid var(--success); background: linear-gradient(135deg, var(--bg-card), rgba(16, 185, 129, 0.1));">
+                <div class="card-header">
+                    <div class="card-icon green">⚡</div>
+                    <div>
+                        <h3 class="card-title">En pratique : Une seule écriture simplifiée</h3>
+                        <p class="card-subtitle">Optimisation du travail comptable</p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="background: rgba(16, 185, 129, 0.15); border-color: var(--success);">
+                    <div class="info-box-title" style="color: var(--success);">💼 Conseil professionnel</div>
+                    <p>En comptabilité, on cherche toujours à <strong>minimiser le nombre d'écritures</strong> pour plus d'efficacité et de clarté. Les 2 écritures précédentes sont pédagogiques et permettent de bien comprendre le mécanisme.</p>
+                    <p style="margin-top: 0.75rem;">Cependant, <strong>dans la pratique professionnelle</strong>, on passera directement <strong>une seule écriture</strong> qui combine les deux opérations :</p>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1)); border-color: var(--success);">
+                    <h4 style="color: var(--success);">✅ Écriture unique recommandée</h4>
+                    <p>Au lieu de passer 2 écritures, on enregistre directement la réception des fonds <strong>en distinguant immédiatement</strong> la dette à court terme et la dette à long terme.</p>
+                </div>
+
+                <div class="accounting-entry" style="border-left-color: var(--success);">
+                    <div class="entry-header">
+                        <span class="entry-journal" style="background: var(--success);">JOF - Journal des Opérations Financières</span>
+                        <span class="entry-date">21/03/N - Extrait n°...</span>
+                    </div>
+                    <table class="entry-table">
+                        <thead>
+                            <tr>
+                                <th>Compte</th>
+                                <th>Libellé</th>
+                                <th>Débit</th>
+                                <th>Crédit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="account-code" style="background: var(--success); color: white;">5500</span></td>
+                                <td>Banque</td>
+                                <td class="debit" style="font-size: 1.1rem;">8 000,00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">1730</span></td>
+                                <td>à Établissements de crédit (LT)</td>
+                                <td></td>
+                                <td class="credit">6 569,26</td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">4230</span></td>
+                                <td>à Dettes à + 1 an échéant dans l'année (CT)</td>
+                                <td></td>
+                                <td class="credit">1 430,74</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="label">Réception crédit Business 1 - Bank van Brabant (avec ventilation CT/LT)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="calculation" style="margin-top: 1.5rem;">
+                    <div style="color: var(--success); font-weight: 600; margin-bottom: 0.75rem;">📊 Vérification de l'équilibre :</div>
+                    <div class="calc-line">
+                        <span>Total des débits (5500)</span>
+                        <span class="calc-value">8 000,00 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Crédit 1730 (dette LT : 39 mois restants)</span>
+                        <span class="calc-value">6 569,26 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>Crédit 4230 (dette CT : 9 mois année N)</span>
+                        <span class="calc-value">1 430,74 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>Total des crédits</strong></span>
+                        <span class="calc-value"><strong>8 000,00 €</strong> ✓</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 1rem;">
+                        <div style="color: var(--danger); font-weight: 600; margin-bottom: 0.5rem;">❌ Méthode en 2 écritures</div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Pédagogique mais plus longue</p>
+                        <ul style="font-size: 0.85rem; margin-top: 0.5rem; margin-left: 1rem;">
+                            <li>Écriture 1 : 5500 → 1730</li>
+                            <li>Écriture 2 : 1730 → 4230</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); border-radius: 8px; padding: 1rem;">
+                        <div style="color: var(--success); font-weight: 600; margin-bottom: 0.5rem;">✅ Méthode en 1 écriture</div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Professionnelle et efficace</p>
+                        <ul style="font-size: 0.85rem; margin-top: 0.5rem; margin-left: 1rem;">
+                            <li>Écriture unique : 5500 → 1730 + 4230</li>
+                            <li>Gain de temps !</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercice -->
+            <div class="card">
+                <div class="exercise-zone">
+                    <div class="exercise-title">🎮 À toi de jouer !</div>
+                    <p style="margin-bottom: 1.5rem;">Complète les écritures comptables pour l'étape 1 :</p>
+
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Écriture 1 - JOF (Réception du crédit)</h4>
+                    <div class="input-group">
+                        <input type="text" id="ex1_compte1" placeholder="N° compte">
+                        <input type="text" id="ex1_libelle1" placeholder="Libellé">
+                        <input type="text" id="ex1_debit1" placeholder="Débit">
+                        <input type="text" id="ex1_credit1" placeholder="Crédit">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="ex1_compte2" placeholder="N° compte">
+                        <input type="text" id="ex1_libelle2" placeholder="Libellé">
+                        <input type="text" id="ex1_debit2" placeholder="Débit">
+                        <input type="text" id="ex1_credit2" placeholder="Crédit">
+                    </div>
+
+                    <h4 style="color: var(--secondary); margin: 1.5rem 0 1rem;">Écriture 2 - JOD (Reclassement)</h4>
+                    <div class="input-group">
+                        <input type="text" id="ex1_compte3" placeholder="N° compte">
+                        <input type="text" id="ex1_libelle3" placeholder="Libellé">
+                        <input type="text" id="ex1_debit3" placeholder="Débit">
+                        <input type="text" id="ex1_credit3" placeholder="Crédit">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="ex1_compte4" placeholder="N° compte">
+                        <input type="text" id="ex1_libelle4" placeholder="Libellé">
+                        <input type="text" id="ex1_debit4" placeholder="Débit">
+                        <input type="text" id="ex1_credit4" placeholder="Crédit">
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="checkStep1()">Vérifier mes réponses</button>
+                        <button class="btn btn-info" onclick="showSolutionStep1()">Voir la solution</button>
+                    </div>
+
+                    <div id="feedback1" class="feedback"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-success" onclick="showSection('step2')">
+                        Passer à l'étape 2 ➜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Étape 2 -->
+        <section id="step2" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">2️⃣</div>
+                    <div>
+                        <h3 class="card-title">Étape 2 : Remboursement de la première mensualité</h3>
+                        <p class="card-subtitle">Comptabilisation du paiement capital + intérêts</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">📅 Contexte</div>
+                    <p>Le <strong>08/04/N</strong>, tu reçois un nouvel extrait de compte. La première mensualité du crédit a été prélevée automatiquement par la banque.</p>
+                </div>
+
+                <!-- Extrait bancaire -->
+                <div style="display: flex; justify-content: center; margin: 2rem 0;">
+                    <div class="bank-extract">
+                        <div class="bank-extract-header">
+                            <div>
+                                <div style="font-weight: 600; color: #1e3a5f;">Bank van Brabant</div>
+                                <div class="account-number">114-0246218-60</div>
+                            </div>
+                            <div class="extract-date">08/04/N</div>
+                        </div>
+                        <div class="extract-line">
+                            <span>Ancien solde</span>
+                            <span class="extract-amount positive">66 353,30 +</span>
+                        </div>
+                        <div class="extract-line">
+                            <span>Mensualité Crédit Business</span>
+                            <span class="extract-amount negative">176,65 -</span>
+                        </div>
+                        <div class="extract-detail">
+                            Capital: 157,45 &nbsp;|&nbsp; Intérêts: 19,20
+                        </div>
+                        <div class="extract-line" style="background: #f1f5f9; font-weight: 600;">
+                            <span>Nouveau solde</span>
+                            <span class="extract-amount positive">66 176,65 +</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🔑 Analyse de la mensualité</h4>
+                    <p>La mensualité de <strong>176,65 €</strong> se décompose en :</p>
+                    <ul style="margin: 0.75rem 0 0 1.5rem;">
+                        <li><strong>Capital remboursé</strong> : 157,45 € → Diminue la dette (compte 4230)</li>
+                        <li><strong>Intérêts</strong> : 19,20 € → C'est une charge financière (compte 6500)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- D'où viennent les montants -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">🔍</div>
+                    <div>
+                        <h3 class="card-title">Retrouver les montants dans le tableau d'amortissement</h3>
+                        <p class="card-subtitle">Ligne n°1 du tableau</p>
+                    </div>
+                </div>
+
+                <div class="mini-amort">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Date</th>
+                                <th>Solde initial</th>
+                                <th style="background: var(--versement);">Versement total</th>
+                                <th style="background: var(--capital);">Capital remboursé</th>
+                                <th style="background: var(--interest);">Intérêts</th>
+                                <th>Reste à rembourser</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: rgba(245, 158, 11, 0.3);">
+                                <td><strong>1</strong></td>
+                                <td><strong>05-04-N</strong></td>
+                                <td>8 000,00 €</td>
+                                <td class="highlight-cell" style="font-size: 1.1rem;">176,65 €</td>
+                                <td class="highlight-cell" style="background: var(--capital); color: white;">157,45 €</td>
+                                <td class="highlight-cell" style="background: var(--interest); color: white;">19,20 €</td>
+                                <td>7 842,55 €</td>
+                            </tr>
+                            <tr style="opacity: 0.5;">
+                                <td>2</td>
+                                <td>05-05-N</td>
+                                <td>7 842,55 €</td>
+                                <td>176,65 €</td>
+                                <td>157,83 €</td>
+                                <td>18,82 €</td>
+                                <td>7 684,72 €</td>
+                            </tr>
+                            <tr style="opacity: 0.3;">
+                                <td>3</td>
+                                <td>05-06-N</td>
+                                <td>7 684,72 €</td>
+                                <td>176,65 €</td>
+                                <td>158,21 €</td>
+                                <td>18,44 €</td>
+                                <td>7 526,51 €</td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #64748b; font-style: italic;">... suite du tableau ...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="calculation" style="margin-top: 1.5rem;">
+                    <div style="color: var(--text-muted); margin-bottom: 0.5rem;">📊 Vérification de la mensualité :</div>
+                    <div class="calc-line">
+                        <span>Capital remboursé</span>
+                        <span class="calc-value">157,45 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>+ Intérêts</span>
+                        <span class="calc-value">19,20 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>= Mensualité totale</strong></span>
+                        <span class="calc-value"><strong>176,65 €</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Écriture comptable -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">✍️</div>
+                    <div>
+                        <h3 class="card-title">Écriture comptable à passer</h3>
+                        <p class="card-subtitle">Dans le Journal des Opérations Financières</p>
+                    </div>
+                </div>
+
+                <div class="accounting-entry">
+                    <div class="entry-header">
+                        <span class="entry-journal">JOF - Journal des Opérations Financières</span>
+                        <span class="entry-date">08/04/N</span>
+                    </div>
+                    <table class="entry-table">
+                        <thead>
+                            <tr>
+                                <th>Compte</th>
+                                <th>Libellé</th>
+                                <th>Débit</th>
+                                <th>Crédit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="account-code">6500</span></td>
+                                <td>Charges des dettes</td>
+                                <td class="debit">19,20</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">4230</span></td>
+                                <td>Dettes à + 1 an échéant dans l'année</td>
+                                <td class="debit">157,45</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">5500</span></td>
+                                <td>à Banque</td>
+                                <td></td>
+                                <td class="credit">176,65</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="label">Remboursement mensualité n°1 - Crédit Business 1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box" style="margin-top: 1.5rem;">
+                    <div class="info-box-title">💡 Pourquoi le compte 4230 ?</div>
+                    <p>On utilise le compte <strong>4230 - Dettes à + 1 an échéant dans l'année</strong> car lors de l'étape 1, nous avons reclassé le capital à rembourser avant le 31/12/N dans ce compte de dette à court terme.</p>
+                    <p style="margin-top: 0.5rem;"><strong>Remarque :</strong> Cette écriture sera passée <strong>9 fois</strong> dans l'année (avril à décembre), mais les montants du capital et des intérêts seront différents chaque mois !</p>
+                </div>
+            </div>
+
+            <!-- Exercice -->
+            <div class="card">
+                <div class="exercise-zone">
+                    <div class="exercise-title">🎮 À toi de jouer !</div>
+                    <p style="margin-bottom: 1.5rem;">Complète l'écriture comptable pour le remboursement de la 1ère mensualité :</p>
+
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Écriture - JOF (08/04/N)</h4>
+                    <div class="input-group">
+                        <input type="text" id="ex2_compte1" placeholder="N° compte">
+                        <input type="text" id="ex2_libelle1" placeholder="Libellé">
+                        <input type="text" id="ex2_debit1" placeholder="Débit">
+                        <input type="text" id="ex2_credit1" placeholder="Crédit">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="ex2_compte2" placeholder="N° compte">
+                        <input type="text" id="ex2_libelle2" placeholder="Libellé">
+                        <input type="text" id="ex2_debit2" placeholder="Débit">
+                        <input type="text" id="ex2_credit2" placeholder="Crédit">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="ex2_compte3" placeholder="N° compte">
+                        <input type="text" id="ex2_libelle3" placeholder="Libellé">
+                        <input type="text" id="ex2_debit3" placeholder="Débit">
+                        <input type="text" id="ex2_credit3" placeholder="Crédit">
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="checkStep2()">Vérifier mes réponses</button>
+                        <button class="btn btn-info" onclick="showSolutionStep2()">Voir la solution</button>
+                    </div>
+
+                    <div id="feedback2" class="feedback"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-success" onclick="showSection('step3')">
+                        Passer à l'étape 3 ➜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Étape 3 -->
+        <section id="step3" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">3️⃣</div>
+                    <div>
+                        <h3 class="card-title">Étape 3 : Reclassement de la dette au 31/12</h3>
+                        <p class="card-subtitle">Écriture de fin d'exercice</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">📅 Contexte</div>
+                    <p>Nous sommes au <strong>31/12/N</strong>, c'est la clôture de l'exercice comptable. À cette date, il faut reclasser la dette pour l'année suivante (N+1).</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🔑 Pourquoi ce reclassement ?</h4>
+                    <p>À la fin de l'exercice, nous devons <strong>prévoir</strong> le capital qui sera remboursé durant l'année N+1 et le transférer du compte de dette à long terme (1730) vers le compte de dette à court terme (4230).</p>
+                </div>
+            </div>
+
+            <!-- Situation au 31/12 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">📊</div>
+                    <div>
+                        <h3 class="card-title">Situation des comptes au 31/12/N</h3>
+                        <p class="card-subtitle">Avant le reclassement</p>
+                    </div>
+                </div>
+
+                <div class="calculation">
+                    <div style="color: var(--secondary); font-weight: 600; margin-bottom: 1rem;">Compte 1730 - Établissements de crédit (LT)</div>
+                    <div class="calc-line">
+                        <span>Montant initial</span>
+                        <span class="calc-value">8 000,00 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>- Reclassement initial (capital CT année N)</span>
+                        <span class="calc-value">- 1 430,74 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>Solde au 31/12/N</strong></span>
+                        <span class="calc-value"><strong>6 569,26 €</strong></span>
+                    </div>
+                </div>
+
+                <div class="calculation" style="margin-top: 1rem;">
+                    <div style="color: var(--secondary); font-weight: 600; margin-bottom: 1rem;">Compte 4230 - Dettes à + 1 an échéant dans l'année (CT)</div>
+                    <div class="calc-line">
+                        <span>Reclassement initial (9 mois)</span>
+                        <span class="calc-value">1 430,74 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>- Remboursements effectués (avril à déc.)</span>
+                        <span class="calc-value">- 1 430,74 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>Solde au 31/12/N</strong></span>
+                        <span class="calc-value"><strong>0,00 €</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calcul du montant à reclasser -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">🔍</div>
+                    <div>
+                        <h3 class="card-title">Calcul du montant à reclasser pour l'année N+1</h3>
+                        <p class="card-subtitle">Somme du capital de la 2ème année</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">📚 Méthode</div>
+                    <p>Dans le tableau d'amortissement, on additionne le <strong>capital remboursé</strong> de toutes les mensualités qui seront payées durant l'année N+1, c'est-à-dire les mensualités <strong>n°10 à n°21</strong> (janvier à décembre N+1).</p>
+                </div>
+
+                <div class="mini-amort">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Date</th>
+                                <th style="background: var(--capital);">Capital remboursé</th>
+                                <th>Période</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="opacity: 0.4;">
+                                <td>9</td>
+                                <td>05-12-N</td>
+                                <td>160,50 €</td>
+                                <td style="color: #64748b;">Année N (dernière mensualité)</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>10</td>
+                                <td>05-01-N+1</td>
+                                <td class="highlight-cell">160,88 €</td>
+                                <td rowspan="12" style="background: rgba(16, 185, 129, 0.3); font-weight: 600; color: #047857;">
+                                    ⬅️ Janvier à Décembre N+1<br>(12 mois)<br><br>= <strong>À RECLASSER</strong><br>vers compte 4230
+                                </td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>11</td>
+                                <td>05-02-N+1</td>
+                                <td class="highlight-cell">161,27 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>12</td>
+                                <td>05-03-N+1</td>
+                                <td class="highlight-cell">161,66 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>13</td>
+                                <td>05-04-N+1</td>
+                                <td class="highlight-cell">162,05 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>14</td>
+                                <td>05-05-N+1</td>
+                                <td class="highlight-cell">162,43 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>15</td>
+                                <td>05-06-N+1</td>
+                                <td class="highlight-cell">162,82 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>16</td>
+                                <td>05-07-N+1</td>
+                                <td class="highlight-cell">163,22 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>17</td>
+                                <td>05-08-N+1</td>
+                                <td class="highlight-cell">163,61 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>18</td>
+                                <td>05-09-N+1</td>
+                                <td class="highlight-cell">164,00 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>19</td>
+                                <td>05-10-N+1</td>
+                                <td class="highlight-cell">164,39 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>20</td>
+                                <td>05-11-N+1</td>
+                                <td class="highlight-cell">164,79 €</td>
+                            </tr>
+                            <tr style="background: rgba(16, 185, 129, 0.2);">
+                                <td>21</td>
+                                <td>05-12-N+1</td>
+                                <td class="highlight-cell">165,18 €</td>
+                            </tr>
+                            <tr class="sum-row">
+                                <td colspan="2"><strong>TOTAL Capital N+1</strong></td>
+                                <td><strong>1 956,30 €</strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="calculation" style="margin-top: 1.5rem;">
+                    <div style="color: var(--text-muted); margin-bottom: 0.5rem;">📊 Vérification :</div>
+                    <div class="calc-line">
+                        <span>Solde compte 1730 au 31/12/N</span>
+                        <span class="calc-value">6 569,26 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span>- Capital à reclasser (année N+1)</span>
+                        <span class="calc-value">- 1 956,30 €</span>
+                    </div>
+                    <div class="calc-line">
+                        <span><strong>= Solde compte 1730 après reclassement</strong></span>
+                        <span class="calc-value"><strong>4 612,96 €</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Écriture comptable -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">✍️</div>
+                    <div>
+                        <h3 class="card-title">Écriture de reclassement</h3>
+                        <p class="card-subtitle">Dans le Journal des Opérations Diverses</p>
+                    </div>
+                </div>
+
+                <div class="accounting-entry">
+                    <div class="entry-header">
+                        <span class="entry-journal">JOD - Journal des Opérations Diverses</span>
+                        <span class="entry-date">31/12/N</span>
+                    </div>
+                    <table class="entry-table">
+                        <thead>
+                            <tr>
+                                <th>Compte</th>
+                                <th>Libellé</th>
+                                <th>Débit</th>
+                                <th>Crédit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="account-code">1730</span></td>
+                                <td>Établissements de crédit</td>
+                                <td class="debit">1 956,30</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><span class="account-code">4230</span></td>
+                                <td>à Dettes à + 1 an échéant dans l'année</td>
+                                <td></td>
+                                <td class="credit">1 956,30</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="label">Reclassement dette crédit - Capital année N+1 (12 mensualités)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box" style="margin-top: 1.5rem;">
+                    <div class="info-box-title">💡 Récapitulatif des écritures de reclassement</div>
+                    <p>Cette écriture de reclassement sera passée <strong>chaque année</strong> au 31/12 jusqu'à la fin du crédit :</p>
+                    <ul style="margin-top: 0.75rem; margin-left: 1.5rem;">
+                        <li>31/12/N : Reclassement du capital de l'année N+1 (1 956,30 €)</li>
+                        <li>31/12/N+1 : Reclassement du capital de l'année N+2</li>
+                        <li>31/12/N+2 : Reclassement du capital de l'année N+3</li>
+                        <li>31/12/N+3 : Dernière année, solde final</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Exercice -->
+            <div class="card">
+                <div class="exercise-zone">
+                    <div class="exercise-title">🎮 À toi de jouer !</div>
+                    <p style="margin-bottom: 1.5rem;">Complète l'écriture de reclassement au 31/12/N :</p>
+
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">Écriture - JOD (31/12/N)</h4>
+                    <div class="input-group">
+                        <input type="text" id="ex3_compte1" placeholder="N° compte">
+                        <input type="text" id="ex3_libelle1" placeholder="Libellé">
+                        <input type="text" id="ex3_debit1" placeholder="Débit">
+                        <input type="text" id="ex3_credit1" placeholder="Crédit">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="ex3_compte2" placeholder="N° compte">
+                        <input type="text" id="ex3_libelle2" placeholder="Libellé">
+                        <input type="text" id="ex3_debit2" placeholder="Débit">
+                        <input type="text" id="ex3_credit2" placeholder="Crédit">
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="checkStep3()">Vérifier mes réponses</button>
+                        <button class="btn btn-info" onclick="showSolutionStep3()">Voir la solution</button>
+                    </div>
+
+                    <div id="feedback3" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Récapitulatif final -->
+            <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                <div class="card-header" style="border-color: rgba(255,255,255,0.2);">
+                    <div class="card-icon" style="background: var(--secondary);">🎉</div>
+                    <div>
+                        <h3 class="card-title">Récapitulatif des 3 étapes</h3>
+                        <p class="card-subtitle" style="color: rgba(255,255,255,0.8);">Tu as terminé l'exercice !</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; gap: 1rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--year1);">
+                        <strong style="color: var(--secondary);">Étape 1 - Réception du crédit</strong>
+                        <p style="margin-top: 0.5rem; font-size: 0.95rem;">JOF : D 5500 / C 1730 + JOD : D 1730 / C 4230 (reclassement initial)</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--year2);">
+                        <strong style="color: var(--secondary);">Étape 2 - Remboursement mensualité</strong>
+                        <p style="margin-top: 0.5rem; font-size: 0.95rem;">JOF : D 6500 (intérêts) + D 4230 (capital) / C 5500</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--year3);">
+                        <strong style="color: var(--secondary);">Étape 3 - Reclassement 31/12</strong>
+                        <p style="margin-top: 0.5rem; font-size: 0.95rem;">JOD : D 1730 / C 4230 (capital de l'année suivante)</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" style="background: white; color: var(--primary);" onclick="showSection('intro')">
+                        🔄 Recommencer l'exercice
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bouton flottant pour accéder aux documents -->
+    <div class="docs-toggle">
+        <button class="docs-toggle-btn" onclick="toggleDocsModal()" title="Voir les documents">
+            📄
+        </button>
+    </div>
+
+    <!-- Modal documents -->
+    <div class="docs-modal" id="docsModal">
+        <button class="docs-modal-close" onclick="toggleDocsModal()">✕</button>
+        <div class="docs-modal-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">📈</div>
+                    <div>
+                        <h3 class="card-title">Tableau d'amortissement</h3>
+                        <p class="card-subtitle">Référence rapide</p>
+                    </div>
+                </div>
+                <div class="amort-table-container" style="max-height: 70vh;">
+                    <table class="amort-table" id="modalAmortTable">
+                        <!-- Généré par JS -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données du tableau d'amortissement
+        const amortData = [
+            { num: 1, date: "05-04-N", solde: 8000.00, mensualite: 176.65, versement: 176.65, capital: 157.45, interet: 19.20, reste: 7842.55 },
+            { num: 2, date: "05-05-N", solde: 7842.55, mensualite: 176.65, versement: 176.65, capital: 157.83, interet: 18.82, reste: 7684.72 },
+            { num: 3, date: "05-06-N", solde: 7684.72, mensualite: 176.65, versement: 176.65, capital: 158.21, interet: 18.44, reste: 7526.51 },
+            { num: 4, date: "05-07-N", solde: 7526.51, mensualite: 176.65, versement: 176.65, capital: 158.59, interet: 18.06, reste: 7367.93 },
+            { num: 5, date: "05-08-N", solde: 7367.93, mensualite: 176.65, versement: 176.65, capital: 158.97, interet: 17.68, reste: 7208.96 },
+            { num: 6, date: "05-09-N", solde: 7208.96, mensualite: 176.65, versement: 176.65, capital: 159.35, interet: 17.30, reste: 7049.61 },
+            { num: 7, date: "05-10-N", solde: 7049.61, mensualite: 176.65, versement: 176.65, capital: 159.73, interet: 16.92, reste: 6889.88 },
+            { num: 8, date: "05-11-N", solde: 6889.88, mensualite: 176.65, versement: 176.65, capital: 160.11, interet: 16.54, reste: 6729.76 },
+            { num: 9, date: "05-12-N", solde: 6729.76, mensualite: 176.65, versement: 176.65, capital: 160.50, interet: 16.15, reste: 6569.26 },
+            { num: 10, date: "05-01-N+1", solde: 6569.26, mensualite: 176.65, versement: 176.65, capital: 160.88, interet: 15.77, reste: 6408.38 },
+            { num: 11, date: "05-02-N+1", solde: 6408.38, mensualite: 176.65, versement: 176.65, capital: 161.27, interet: 15.38, reste: 6247.11 },
+            { num: 12, date: "05-03-N+1", solde: 6247.11, mensualite: 176.65, versement: 176.65, capital: 161.66, interet: 14.99, reste: 6085.45 },
+            { num: 13, date: "05-04-N+1", solde: 6085.45, mensualite: 176.65, versement: 176.65, capital: 162.05, interet: 14.61, reste: 5923.41 },
+            { num: 14, date: "05-05-N+1", solde: 5923.41, mensualite: 176.65, versement: 176.65, capital: 162.43, interet: 14.22, reste: 5760.97 },
+            { num: 15, date: "05-06-N+1", solde: 5760.97, mensualite: 176.65, versement: 176.65, capital: 162.82, interet: 13.83, reste: 5598.15 },
+            { num: 16, date: "05-07-N+1", solde: 5598.15, mensualite: 176.65, versement: 176.65, capital: 163.22, interet: 13.44, reste: 5434.93 },
+            { num: 17, date: "05-08-N+1", solde: 5434.93, mensualite: 176.65, versement: 176.65, capital: 163.61, interet: 13.04, reste: 5271.33 },
+            { num: 18, date: "05-09-N+1", solde: 5271.33, mensualite: 176.65, versement: 176.65, capital: 164.00, interet: 12.65, reste: 5107.33 },
+            { num: 19, date: "05-10-N+1", solde: 5107.33, mensualite: 176.65, versement: 176.65, capital: 164.39, interet: 12.26, reste: 4942.93 },
+            { num: 20, date: "05-11-N+1", solde: 4942.93, mensualite: 176.65, versement: 176.65, capital: 164.79, interet: 11.86, reste: 4778.15 },
+            { num: 21, date: "05-12-N+1", solde: 4778.15, mensualite: 176.65, versement: 176.65, capital: 165.18, interet: 11.47, reste: 4612.96 },
+            { num: 22, date: "05-01-N+2", solde: 4612.96, mensualite: 176.65, versement: 176.65, capital: 165.58, interet: 11.07, reste: 4447.38 },
+            { num: 23, date: "05-02-N+2", solde: 4447.38, mensualite: 176.65, versement: 176.65, capital: 165.98, interet: 10.67, reste: 4281.41 },
+            { num: 24, date: "05-03-N+2", solde: 4281.41, mensualite: 176.65, versement: 176.65, capital: 166.38, interet: 10.28, reste: 4115.03 },
+            { num: 25, date: "05-04-N+2", solde: 4115.03, mensualite: 176.65, versement: 176.65, capital: 166.77, interet: 9.88, reste: 3948.26 },
+            { num: 26, date: "05-05-N+2", solde: 3948.26, mensualite: 176.65, versement: 176.65, capital: 167.17, interet: 9.48, reste: 3781.08 },
+            { num: 27, date: "05-06-N+2", solde: 3781.08, mensualite: 176.65, versement: 176.65, capital: 167.58, interet: 9.07, reste: 3613.50 },
+            { num: 28, date: "05-07-N+2", solde: 3613.50, mensualite: 176.65, versement: 176.65, capital: 167.98, interet: 8.67, reste: 3445.53 },
+            { num: 29, date: "05-08-N+2", solde: 3445.53, mensualite: 176.65, versement: 176.65, capital: 168.38, interet: 8.27, reste: 3277.15 },
+            { num: 30, date: "05-09-N+2", solde: 3277.15, mensualite: 176.65, versement: 176.65, capital: 168.79, interet: 7.87, reste: 3108.36 },
+            { num: 31, date: "05-10-N+2", solde: 3108.36, mensualite: 176.65, versement: 176.65, capital: 169.19, interet: 7.46, reste: 2939.17 },
+            { num: 32, date: "05-11-N+2", solde: 2939.17, mensualite: 176.65, versement: 176.65, capital: 169.60, interet: 7.05, reste: 2769.57 },
+            { num: 33, date: "05-12-N+2", solde: 2769.57, mensualite: 176.65, versement: 176.65, capital: 170.00, interet: 6.65, reste: 2599.57 },
+            { num: 34, date: "05-01-N+3", solde: 2599.57, mensualite: 176.65, versement: 176.65, capital: 170.41, interet: 6.24, reste: 2429.16 },
+            { num: 35, date: "05-02-N+3", solde: 2429.16, mensualite: 176.65, versement: 176.65, capital: 170.82, interet: 5.83, reste: 2258.34 },
+            { num: 36, date: "05-03-N+3", solde: 2258.34, mensualite: 176.65, versement: 176.65, capital: 171.23, interet: 5.42, reste: 2087.11 },
+            { num: 37, date: "05-04-N+3", solde: 2087.11, mensualite: 176.65, versement: 176.65, capital: 171.64, interet: 5.01, reste: 1915.46 },
+            { num: 38, date: "05-05-N+3", solde: 1915.46, mensualite: 176.65, versement: 176.65, capital: 172.05, interet: 4.60, reste: 1743.41 },
+            { num: 39, date: "05-06-N+3", solde: 1743.41, mensualite: 176.65, versement: 176.65, capital: 172.47, interet: 4.18, reste: 1570.94 },
+            { num: 40, date: "05-07-N+3", solde: 1570.94, mensualite: 176.65, versement: 176.65, capital: 172.88, interet: 3.77, reste: 1398.06 },
+            { num: 41, date: "05-08-N+3", solde: 1398.06, mensualite: 176.65, versement: 176.65, capital: 173.30, interet: 3.36, reste: 1224.77 },
+            { num: 42, date: "05-09-N+3", solde: 1224.77, mensualite: 176.65, versement: 176.65, capital: 173.71, interet: 2.94, reste: 1051.06 },
+            { num: 43, date: "05-10-N+3", solde: 1051.06, mensualite: 176.65, versement: 176.65, capital: 174.13, interet: 2.52, reste: 876.93 },
+            { num: 44, date: "05-11-N+3", solde: 876.93, mensualite: 176.65, versement: 176.65, capital: 174.55, interet: 2.10, reste: 702.38 },
+            { num: 45, date: "05-12-N+3", solde: 702.38, mensualite: 176.65, versement: 176.65, capital: 174.96, interet: 1.69, reste: 527.42 },
+            { num: 46, date: "05-01-N+4", solde: 527.42, mensualite: 176.65, versement: 176.65, capital: 175.38, interet: 1.27, reste: 352.03 },
+            { num: 47, date: "05-02-N+4", solde: 352.03, mensualite: 176.65, versement: 176.65, capital: 175.81, interet: 0.84, reste: 176.23 },
+            { num: 48, date: "05-03-N+4", solde: 176.23, mensualite: 176.65, versement: 176.23, capital: 175.80, interet: 0.42, reste: 0.00 }
+        ];
+
+        // Fonction pour déterminer l'année d'une mensualité
+        function getYear(num) {
+            if (num <= 9) return 1;
+            if (num <= 21) return 2;
+            if (num <= 33) return 3;
+            return 4;
+        }
+
+        // Générer le tableau d'amortissement
+        function generateAmortTable(tableId) {
+            const tbody = document.querySelector(`#${tableId} tbody`) || document.createElement('tbody');
+            tbody.innerHTML = '';
+            
+            amortData.forEach(row => {
+                const year = getYear(row.num);
+                const tr = document.createElement('tr');
+                tr.className = `year-${year}`;
+                tr.innerHTML = `
+                    <td>${row.num}</td>
+                    <td>${row.date}</td>
+                    <td>${row.solde.toFixed(2)} €</td>
+                    <td>${row.mensualite.toFixed(2)} €</td>
+                    <td class="col-versement">${row.versement.toFixed(2)} €</td>
+                    <td class="col-capital">${row.capital.toFixed(2)} €</td>
+                    <td class="col-interest">${row.interet.toFixed(2)} €</td>
+                    <td>${row.reste.toFixed(2)} €</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const table = document.getElementById(tableId);
+            if (table && !table.querySelector('tbody')) {
+                table.appendChild(tbody);
+            }
+        }
+
+        // Navigation entre sections
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const btnIndex = ['intro', 'step1', 'step2', 'step3'].indexOf(sectionId);
+            document.querySelectorAll('.step-btn')[btnIndex].classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle modal documents
+        function toggleDocsModal() {
+            const modal = document.getElementById('docsModal');
+            modal.classList.toggle('active');
+        }
+
+        // Vérification des réponses - Étape 1
+        function checkStep1() {
+            const answers = {
+                ex1_compte1: '5500',
+                ex1_debit1: '8000',
+                ex1_compte2: '1730',
+                ex1_credit2: '8000',
+                ex1_compte3: '1730',
+                ex1_debit3: '1430.74',
+                ex1_compte4: '4230',
+                ex1_credit4: '1430.74'
+            };
+
+            let correct = 0;
+            let total = Object.keys(answers).length;
+
+            Object.keys(answers).forEach(key => {
+                const input = document.getElementById(key);
+                const userValue = input.value.replace(/[€\s,]/g, '').replace(',', '.');
+                const expectedValue = answers[key].toString();
+
+                if (userValue === expectedValue || 
+                    (parseFloat(userValue) && parseFloat(userValue).toFixed(2) === parseFloat(expectedValue).toFixed(2))) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                    correct++;
+                } else if (userValue) {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.getElementById('feedback1');
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '🎉 Excellent ! Toutes tes réponses sont correctes !';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = `⚠️ ${correct}/${total} réponses correctes. Vérifie les cases en rouge.`;
+            }
+        }
+
+        function showSolutionStep1() {
+            document.getElementById('ex1_compte1').value = '5500';
+            document.getElementById('ex1_libelle1').value = 'Banque';
+            document.getElementById('ex1_debit1').value = '8000,00';
+            document.getElementById('ex1_credit1').value = '';
+            
+            document.getElementById('ex1_compte2').value = '1730';
+            document.getElementById('ex1_libelle2').value = 'à Établissements de crédit';
+            document.getElementById('ex1_debit2').value = '';
+            document.getElementById('ex1_credit2').value = '8000,00';
+            
+            document.getElementById('ex1_compte3').value = '1730';
+            document.getElementById('ex1_libelle3').value = 'Établissements de crédit';
+            document.getElementById('ex1_debit3').value = '1430,74';
+            document.getElementById('ex1_credit3').value = '';
+            
+            document.getElementById('ex1_compte4').value = '4230';
+            document.getElementById('ex1_libelle4').value = 'à Dettes à +1 an échéant ds année';
+            document.getElementById('ex1_debit4').value = '';
+            document.getElementById('ex1_credit4').value = '1430,74';
+
+            document.querySelectorAll('[id^="ex1_"]').forEach(input => {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+            });
+        }
+
+        // Vérification des réponses - Étape 2
+        function checkStep2() {
+            const answers = {
+                ex2_compte1: '6500',
+                ex2_debit1: '19.20',
+                ex2_compte2: '4230',
+                ex2_debit2: '157.45',
+                ex2_compte3: '5500',
+                ex2_credit3: '176.65'
+            };
+
+            let correct = 0;
+            let total = Object.keys(answers).length;
+
+            Object.keys(answers).forEach(key => {
+                const input = document.getElementById(key);
+                const userValue = input.value.replace(/[€\s]/g, '').replace(',', '.');
+                const expectedValue = answers[key].toString();
+
+                if (userValue === expectedValue || 
+                    (parseFloat(userValue) && parseFloat(userValue).toFixed(2) === parseFloat(expectedValue).toFixed(2))) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                    correct++;
+                } else if (userValue) {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.getElementById('feedback2');
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '🎉 Excellent ! Toutes tes réponses sont correctes !';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = `⚠️ ${correct}/${total} réponses correctes. Vérifie les cases en rouge.`;
+            }
+        }
+
+        function showSolutionStep2() {
+            document.getElementById('ex2_compte1').value = '6500';
+            document.getElementById('ex2_libelle1').value = 'Charges des dettes';
+            document.getElementById('ex2_debit1').value = '19,20';
+            document.getElementById('ex2_credit1').value = '';
+            
+            document.getElementById('ex2_compte2').value = '4230';
+            document.getElementById('ex2_libelle2').value = 'Dettes à +1 an échéant ds année';
+            document.getElementById('ex2_debit2').value = '157,45';
+            document.getElementById('ex2_credit2').value = '';
+            
+            document.getElementById('ex2_compte3').value = '5500';
+            document.getElementById('ex2_libelle3').value = 'à Banque';
+            document.getElementById('ex2_debit3').value = '';
+            document.getElementById('ex2_credit3').value = '176,65';
+
+            document.querySelectorAll('[id^="ex2_"]').forEach(input => {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+            });
+        }
+
+        // Vérification des réponses - Étape 3
+        function checkStep3() {
+            const answers = {
+                ex3_compte1: '1730',
+                ex3_debit1: '1956.30',
+                ex3_compte2: '4230',
+                ex3_credit2: '1956.30'
+            };
+
+            let correct = 0;
+            let total = Object.keys(answers).length;
+
+            Object.keys(answers).forEach(key => {
+                const input = document.getElementById(key);
+                const userValue = input.value.replace(/[€\s]/g, '').replace(',', '.');
+                const expectedValue = answers[key].toString();
+
+                if (userValue === expectedValue || 
+                    (parseFloat(userValue) && parseFloat(userValue).toFixed(2) === parseFloat(expectedValue).toFixed(2))) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                    correct++;
+                } else if (userValue) {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.getElementById('feedback3');
+            if (correct === total) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '🎉 Félicitations ! Tu as terminé les 3 étapes avec succès !';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = `⚠️ ${correct}/${total} réponses correctes. Vérifie les cases en rouge.`;
+            }
+        }
+
+        function showSolutionStep3() {
+            document.getElementById('ex3_compte1').value = '1730';
+            document.getElementById('ex3_libelle1').value = 'Établissements de crédit';
+            document.getElementById('ex3_debit1').value = '1956,30';
+            document.getElementById('ex3_credit1').value = '';
+            
+            document.getElementById('ex3_compte2').value = '4230';
+            document.getElementById('ex3_libelle2').value = 'à Dettes à +1 an échéant ds année';
+            document.getElementById('ex3_debit2').value = '';
+            document.getElementById('ex3_credit2').value = '1956,30';
+
+            document.querySelectorAll('[id^="ex3_"]').forEach(input => {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+            });
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            generateAmortTable('fullAmortTable');
+            
+            // Créer le tableau pour le modal
+            const modalTable = document.getElementById('modalAmortTable');
+            modalTable.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Date</th>
+                        <th>Solde initial</th>
+                        <th>Mensualité</th>
+                        <th style="background: var(--versement);">Versement total</th>
+                        <th style="background: var(--capital);">Capital remboursé</th>
+                        <th style="background: var(--interest);">Intérêts</th>
+                        <th>Reste à rembourser</th>
+                    </tr>
+                </thead>
+            `;
+            generateAmortTable('modalAmortTable');
+
+            // Fermer modal avec Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.getElementById('docsModal').classList.remove('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
